@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% csrf_token %}
+    <title>CounselPro - Student Counseling System</title>
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+    
+    <!-- Firebase Configuration - ADD YOUR CONFIG HERE (See FIREBASE_SETUP.txt) -->
+    <script type="module">
+      // Uncomment and configure after following FIREBASE_SETUP.txt
+      
+      import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+      import { getAuth, signInWithPopup, GoogleAuthProvider, RecaptchaVerifier, signInWithPhoneNumber } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyDRbHnC-pm-8rFpLjQWu9S2Dc7XRF6DlmI",
+        authDomain: "counselpro-c824e.firebaseapp.com",
+        projectId: "counselpro-c824e",
+        storageBucket: "counselpro-c824e.firebasestorage.app",
+        messagingSenderId: "860214156531",
+        appId: "1:860214156531:web:55b29c2ca58cd0be99ab86"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      window.firebaseAuth = auth;
+      window.GoogleAuthProvider = GoogleAuthProvider;
+      window.signInWithPopup = signInWithPopup;
+      window.RecaptchaVerifier = RecaptchaVerifier;
+      window.signInWithPhoneNumber = signInWithPhoneNumber;
+      
+    </script>
+</head>
+<body>
+    <div class="bg-layer bg-layer-1"></div>
+    <div class="bg-layer bg-layer-2"></div>
+    <div class="bg-layer bg-layer-3"></div>
+
+    <div class="scroll-animation">
+        <div class="student-icon">
+            <i class="fas fa-user-graduate"></i>
+            <i class="fas fa-book-open book-icon"></i>
+            <i class="fas fa-graduation-cap cap-icon"></i>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i> CounselPro
+            </div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="nav-menu" id="navMenu">
+        <div class="menu-close" onclick="toggleMenu()">&times;</div>
+        <a class="nav-link" onclick="scrollToSection('home'); toggleMenu();">Home</a>
+        <a class="nav-link" onclick="scrollToSection('features'); toggleMenu();">Features</a>
+        <a class="nav-link" id="aboutLink" style="display:none;" onclick="scrollToSection('about'); toggleMenu();">About</a>
+        <a class="nav-link" id="counselingLink" style="display:none;" onclick="startCounseling(); toggleMenu();">Start Counseling</a>
+        <a class="nav-link" id="adminDashLink" style="display:none;" onclick="showAdminDashboard(); toggleMenu();">Admin Dashboard</a>
+        <a class="nav-link" id="studentRegLink" onclick="showSignup('student'); toggleMenu();">Student Registration</a>
+        <a class="nav-link" id="adminRegLink" onclick="showSignup('admin'); toggleMenu();">Admin Registration</a>
+        <a class="nav-link" id="logoutLink" style="display:none;" onclick="logout(); toggleMenu();">Logout</a>
+    </div>
+
+    <section id="home" class="hero">
+        <div class="particles-bg">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        <div class="hero-content">
+            <h1>Smart Student Counseling System</h1>
+            <p>Streamline your admission process with our intelligent counseling platform</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="showLogin('student')">
+                    <i class="fas fa-user-graduate"></i> Student Login
+                </button>
+                <button class="btn-secondary" onclick="showLogin('admin')">
+                    <i class="fas fa-user-shield"></i> Admin Login
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features-section">
+        <h2 class="section-title">Our Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-user-check"></i></div>
+                <h3>OTP Verification</h3>
+                <p>Secure student registration with mobile OTP verification for enhanced security and authenticity.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-trophy"></i></div>
+                <h3>Merit-Based Allocation</h3>
+                <p>Intelligent seat allocation based on academic performance and student preferences.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-credit-card"></i></div>
+                <h3>Online Payment</h3>
+                <p>Seamless payment processing with multiple payment options and instant confirmation.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-file-alt"></i></div>
+                <h3>Offer Letter Generation</h3>
+                <p>Automated offer letter creation and download for admitted students.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Real-Time Dashboard</h3>
+                <p>Live updates on application status, merit list, and seat availability.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Secure & Reliable</h3>
+                <p>Enterprise-grade security with encrypted data storage and secure authentication.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section" style="display:none;">
+        <h2 class="section-title">About CounselPro</h2>
+        <div class="about-content">
+            <p>CounselPro is a comprehensive student counseling and admission management system designed to streamline the entire admission process for educational institutions. Our platform combines cutting-edge technology with user-friendly design to create a seamless experience for both students and administrators.</p>
+            
+            <h3>Our Mission</h3>
+            <p>To revolutionize the admission process by providing a transparent, efficient, and merit-based counseling system that ensures fair opportunities for all students while reducing administrative burden.</p>
+            
+            <h3>Key Highlights</h3>
+            <ul>
+                <li>100% Digital Process - No paperwork required</li>
+                <li>Merit-Based Transparency - Fair allocation based on academic performance</li>
+                <li>Real-Time Updates - Instant notifications and status tracking</li>
+                <li>Multi-Branch Support - Manage multiple departments and courses</li>
+                <li>Automated Workflows - From registration to offer letter generation</li>
+                <li>Secure Payment Gateway - Safe and reliable payment processing</li>
+            </ul>
+            
+            <h3>Platform Statistics</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">6+</div>
+                    <div class="stat-label">Branches Available</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">360</div>
+                    <div class="stat-label">Total Seats</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">System Availability</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Secure Platform</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="btn-primary" onclick="startCounseling()" style="font-size: 1.2rem; padding: 15px 40px;">
+                    <i class="fas fa-play-circle"></i> Start Counseling Process
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="counseling" class="about-section" style="display:none;">
+        <h2 class="section-title">Student Counseling Process</h2>
+        <div class="about-content">
+            <h3>Complete Your Application</h3>
+            <form id="counselingForm" style="margin-bottom: 2rem;" onsubmit="return false;">
+                <label style="color: var(--accent-cyan); font-weight: 600;">1. Select Colleges (Multiple)</label>
+                <input type="text" id="collegeSearch" placeholder="Search and add colleges..." oninput="searchCollege()" onkeydown="if(event.key==='Enter')event.preventDefault()" autocomplete="off">
+                <div id="collegeResults" style="background: rgba(26, 26, 46, 0.9); border: 1px solid rgba(0, 212, 255, 0.3); border-radius: 10px; max-height: 200px; overflow-y: auto; display: none;"></div>
+                <div id="selectedColleges" style="margin-top: 1rem; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
+
+                <label style="color: var(--accent-cyan); font-weight: 600;">2. Upload Result File</label>
+                <input type="file" id="resultFile" accept=".pdf,.jpg,.jpeg,.png" style="padding: 15px; background: rgba(0, 212, 255, 0.1); cursor: pointer; margin-bottom: 0.5rem;" required>
+                <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9rem; margin-bottom: 1.5rem;">Accepted formats: PDF, JPG, PNG (Max 5MB)</p>
+
+                <label style="color: var(--accent-cyan); font-weight: 600;">3. Select Branch Preferences</label>
+                <select id="pref1" required>
+                    <option value="">1st Preference</option>
+                    <option value="CSE">Computer Science Engineering</option>
+                    <option value="IT">Information Technology</option>
+                    <option value="ECE">Electronics & Communication</option>
+                    <option value="ME">Mechanical Engineering</option>
+                    <option value="CE">Civil Engineering</option>
+                    <option value="EE">Electrical Engineering</option>
+                </select>
+                <select id="pref2" required>
+                    <option value="">2nd Preference</option>
+                    <option value="CSE">Computer Science Engineering</option>
+                    <option value="IT">Information Technology</option>
+                    <option value="ECE">Electronics & Communication</option>
+                    <option value="ME">Mechanical Engineering</option>
+                    <option value="CE">Civil Engineering</option>
+                    <option value="EE">Electrical Engineering</option>
+                </select>
+                <select id="pref3" required>
+                    <option value="">3rd Preference</option>
+                    <option value="CSE">Computer Science Engineering</option>
+                    <option value="IT">Information Technology</option>
+                    <option value="ECE">Electronics & Communication</option>
+                    <option value="ME">Mechanical Engineering</option>
+                    <option value="CE">Civil Engineering</option>
+                    <option value="EE">Electrical Engineering</option>
+                </select>
+            </form>
+
+            <h3>Payment & Confirmation</h3>
+            <div style="background: rgba(233, 69, 96, 0.1); padding: 2rem; border-radius: 15px; margin-bottom: 2rem;">
+                <p style="text-align: center; font-size: 1.1rem;">Admission Fee: ₹1,000</p>
+                <p style="text-align: center; font-size: 0.95rem; color: rgba(255, 255, 255, 0.7);">Complete the payment to confirm your admission.</p>
+                <button type="button" class="btn-primary" onclick="openPaymentModal()" style="margin-top: 1rem;">Proceed to Payment</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="adminDash" class="about-section" style="display:none;">
+        <h2 class="section-title">Admin Dashboard - Student Data</h2>
+        <div class="about-content">
+            <div style="margin-bottom: 2rem; display: flex; gap: 1rem;">
+                <button class="btn-primary" onclick="loadStudentData()" style="flex: 1;">Refresh Data</button>
+                <button class="btn-secondary" onclick="exportData()" style="flex: 1;">Export to CSV</button>
+            </div>
+
+            <div id="studentDataTable" style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; background: rgba(26, 26, 46, 0.6); border-radius: 10px;">
+                    <thead>
+                        <tr style="background: rgba(0, 212, 255, 0.2);">
+                            <th style="padding: 15px; text-align: left; border-bottom: 2px solid rgba(0, 212, 255, 0.3);">ID</th>
+                            <th style="padding: 15px; text-align: left; border-bottom: 2px solid rgba(0, 212, 255, 0.3);">Name</th>
+                            <th style="padding: 15px; text-align: left; border-bottom: 2px solid rgba(0, 212, 255, 0.3);">Email</th>
+                            <th style="padding: 15px; text-align: left; border-bottom: 2px solid rgba(0, 212, 255, 0.3);">Phone</th>
+                            <th style="padding: 15px; text-align: left; border-bottom: 2px solid rgba(0, 212, 255, 0.3);">Colleges</th>
+                            <th style="padding: 15px; text-align: left; border-bottom: 2px solid rgba(0, 212, 255, 0.3);">Result File</th>
+                            <th style="padding: 15px; text-align: left; border-bottom: 2px solid rgba(0, 212, 255, 0.3);">Preferences</th>
+                            <th style="padding: 15px; text-align: left; border-bottom: 2px solid rgba(0, 212, 255, 0.3);">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody">
+                        <tr>
+                            <td colspan="8" style="padding: 30px; text-align: center; color: rgba(255, 255, 255, 0.6);">Click "Refresh Data" to load student information</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 style="margin-top: 3rem;">Statistics</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalStudents">0</div>
+                    <div class="stat-label">Total Students</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalUploads">0</div>
+                    <div class="stat-label">Files Uploaded</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalColleges">0</div>
+                    <div class="stat-label">Colleges Selected</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="completedApps">0</div>
+                    <div class="stat-label">Completed Applications</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="auth-container">
+                <h2 id="loginTitle">Student Login</h2>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <input type="text" id="loginUsername" placeholder="Username" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button type="submit" class="btn-primary">Sign In</button>
+                    <div class="oauth-buttons">
+                        <button type="button" class="btn-oauth" onclick="googleLogin()" style="width: 100%;">
+                            <i class="fab fa-google"></i> Google
+                        </button>
+                    </div>
+                </form>
+                <div class="register-link">
+                    Don't have an account? <a onclick="switchToRegister()">Register here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="auth-container">
+                <h2 id="signupTitle">Student Registration</h2>
+                <form id="signupForm" onsubmit="handleSignup(event)">
+                    <div class="form-row">
+                        <input type="text" id="firstName" placeholder="First Name" required>
+                        <input type="text" id="lastName" placeholder="Last Name" required>
+                    </div>
+                    <input type="text" id="username" placeholder="Username" required>
+                    <input type="email" id="email" placeholder="Email (only @gmail.com)" pattern=".*@gmail\.com$" required>
+                    <div class="otp-section">
+                        <input type="tel" id="phone" placeholder="10-digit Phone Number" pattern="[0-9]{10}" maxlength="10" required>
+                        <button type="button" class="btn-otp" onclick="sendOTP()">Send OTP</button>
+                    </div>
+                    <input type="text" id="otp" placeholder="Enter 6-digit OTP" pattern="[0-9]{6}" maxlength="6" style="display:none;">
+                    <div class="form-row">
+                        <input type="date" id="dob" required>
+                        <select id="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="M">Male</option>
+                            <option value="F">Female</option>
+                            <option value="O">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <input type="password" id="password" placeholder="Password" required>
+                        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                    </div>
+                    <div id="adminFields" style="display: none;">
+                        <input type="text" id="department" placeholder="Department">
+                    </div>
+                    <div id="recaptcha-container"></div>
+                    <button type="submit" class="btn-primary">Create Account</button>
+                    <div class="oauth-buttons">
+                        <button type="button" class="btn-oauth" onclick="googleLogin()" style="width: 100%;">
+                            <i class="fab fa-google"></i> Google
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="paymentModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close" onclick="closePaymentModal()">&times;</span>
+            <div class="auth-container">
+                <h2>Payment Gateway</h2>
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <p style="font-size: 1.5rem; color: var(--accent-cyan);">Amount: ₹1,000</p>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                    <button class="btn-primary" onclick="showUPI()" style="flex: 1;">Pay via UPI</button>
+                    <button class="btn-secondary" onclick="showQR()" style="flex: 1;">Pay via QR Code</button>
+                </div>
+
+                <div id="upiSection" style="display: none;">
+                    <h3 style="color: var(--accent-cyan); margin-bottom: 1rem;">UPI Payment</h3>
+                    <input type="text" id="upiId" placeholder="Enter UPI ID (e.g., name@upi)" style="margin-bottom: 1rem;">
+                    <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; margin-bottom: 1rem;">Or scan QR code with any UPI app</p>
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <div style="background: white; padding: 20px; border-radius: 10px; display: inline-block;">
+                            <img src="/static/images/Screenshot-2025-11-04-093948.png" 
+     alt="UPI QR Code" 
+     style="width: 200px; height: 200px;">
+
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="confirmUPIPayment()">Confirm Payment</button>
+                </div>
+
+                <div id="qrSection" style="display: none;">
+                    <h3 style="color: var(--accent-cyan); margin-bottom: 1rem;">Scan QR Code</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; margin-bottom: 1rem;">Scan this QR code with any UPI app (Google Pay, PhonePe, Paytm, etc.)</p>
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <div style="background: white; padding: 20px; border-radius: 10px; display: inline-block;">
+                            <img src="/static/images/Screenshot-2025-11-04-093948.png" 
+     alt="UPI QR Code" 
+     style="width: 200px; height: 200px;">
+
+                        </div>
+                    </div>
+                    <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.85rem; text-align: center;">UPI ID: merchant@upi</p>
+                    <button class="btn-primary" onclick="confirmQRPayment()">I have completed the payment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

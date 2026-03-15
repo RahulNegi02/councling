@@ -1,0 +1,42 @@
+========================================
+HOW TO RUN COUNSELPRO
+========================================
+
+QUICK START:
+------------
+1. Double-click: OPEN_ME.bat
+2. Browser opens at: http://127.0.0.1:8000/
+3. Done!
+
+OR
+
+1. Double-click: START_SERVER.bat
+2. Open browser: http://127.0.0.1:8000/
+
+========================================
+FEATURES:
+========================================
+✅ Student Registration (with OTP)
+✅ Admin Registration
+✅ Google Login (Firebase)
+✅ Phone Validation (10 digits)
+✅ College Selection
+✅ File Upload
+✅ Payment Gateway (UPI/QR)
+✅ Admin Dashboard
+
+========================================
+OTP SYSTEM:
+========================================
+- OTP appears in popup alert
+- Also prints in server console
+- For real SMS: Need Twilio/Fast2SMS (paid)
+
+========================================
+GOOGLE LOGIN:
+========================================
+- Already configured with Firebase
+- Click "Google" button to login
+- No password needed
+
+========================================

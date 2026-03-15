@@ -1,0 +1,65 @@
+========================================
+COUNSELPRO - SIMPLE SETUP
+========================================
+
+EASIEST WAY (1 CLICK):
+----------------------
+Double-click: OPEN_ME.bat
+
+This will:
+1. Start Django backend automatically
+2. Open index.html in browser
+3. Everything works together!
+
+========================================
+
+MANUAL WAY (2 STEPS):
+---------------------
+Step 1: Double-click RUN_APP.bat
+Step 2: Open index.html in browser
+
+========================================
+
+HOW IT WORKS:
+-------------
+- index.html = Your frontend (HTML/CSS/JS)
+- styles.css = All styling
+- script.js = All functionality
+- Django backend = Runs on port 8000
+- They connect automatically!
+
+========================================
+
+BACKEND STATUS:
+---------------
+Look at bottom-right corner of webpage:
+- Green dot = Backend is running ✅
+- Red dot = Backend is offline ❌
+
+If red dot appears:
+1. Run OPEN_ME.bat again
+2. Or run RUN_APP.bat manually
+
+========================================
+
+FEATURES:
+---------
+✅ Floating particles background
+✅ Student registration
+✅ Admin registration  
+✅ Login system
+✅ Auto backend connection
+✅ Status indicator
+✅ All dropdowns visible (white text)
+
+========================================
+
+TESTING:
+--------
+1. Open index.html
+2. Check bottom-right: Should show "Backend Online"
+3. Click "Student Registration"
+4. Fill form (all text visible)
+5. Submit - Backend processes it!
+
+========================================
